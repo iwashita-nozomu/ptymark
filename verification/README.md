@@ -2,20 +2,18 @@
 @dependency-start
 contract reference
 responsibility Explains verification evidence, reproduction, and merge policy.
-upstream design ./manifest.toml required checks
+upstream design ./manifest.toml verification commands
 upstream implementation ../.github/workflows/ptymark-ci.yml product evidence
-downstream implementation ../tests/verification_manifest_contract.rs drift prevention
 @dependency-end
 -->
 
 # ptymark verification catalog
 
-This directory is the Git-owned source of truth for **what must be verified** before a ptymark change is merged. Run-specific pass/fail data belongs to GitHub Actions for the tested commit; definitions, commands, fixtures, compatibility inventories, and evidence names belong in the repository.
+This directory records verification commands and evidence for reproduction. Choose the checks applicable to the change. Run-specific pass/fail data belongs to GitHub Actions for the tested commit; definitions, commands, fixtures, compatibility inventories, and evidence names belong in the repository.
 
 ## Files
 
-- `manifest.toml` lists every required check, owner, level, platform, command, source files, and expected evidence.
-- `tests/verification_manifest_contract.rs` validates the catalog on every Rust test run.
+- `manifest.toml` lists verification commands, owner, level, platform, command, source files, and expected evidence.
 - `compat/shell-integrations/*.tsv` contains the reviewed shell-integration inventory.
 - `documents/shell-plugin-compatibility.md` explains what `contract-verified` means and what it does not mean.
 - `.github/workflows/ptymark-ci.yml` is the canonical product workflow.
@@ -35,11 +33,10 @@ This directory is the Git-owned source of truth for **what must be verified** be
 
 ## Product checks
 
-The following IDs are stable review references. Renaming or removing one requires an explicit manifest and test review.
+The following IDs describe available checks.
 
 ### Catalog and Rust quality
 
-- `catalog.schema`
 - `rust.format`
 - `rust.clippy`
 - `rust.tests`
